@@ -1,118 +1,69 @@
-.body { padding: 18px 20px; }
-.sec-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 9px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 9px;
-}
+/* ===== Modo fácil — Pago (base compartida en facilBase.css) ===== */
+.facil .body { padding: 18px 20px 8px; }
 
-.resumen { border: 1px solid var(--line); background: rgba(32, 25, 15, .025); padding: 13px 14px; margin-bottom: 18px; }
-.resumen-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
-.resumen-top .picks { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: .05em; }
-.resumen-top .picks span { color: var(--gold); }
-.resumen-top .monto { font-family: 'Anton', sans-serif; font-size: 24px; color: var(--ink); line-height: 1; }
-.picks-grid { display: flex; flex-wrap: wrap; gap: 5px; }
-.chip {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  padding: 3px 7px;
-  background: var(--paper);
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.chip b { background: var(--ink); color: var(--paper); border-radius: 2px; padding: 0 4px; }
+/* resumen */
+.facil .resumen { background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; padding: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.facil .resumen .l { font-size: 14px; color: var(--ink-soft); }
+.facil .resumen .big { font-size: 17px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+.facil .resumen .monto { font-family: 'Anton', sans-serif; font-size: 34px; color: var(--ink); line-height: 1; }
 
-.methods { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 8px; }
-.method {
-  border: 1.5px solid var(--line-strong);
-  border-radius: 7px;
-  padding: 12px;
-  cursor: pointer;
-  background: transparent;
-  text-align: left;
-  transition: border-color .15s, background .15s;
-  position: relative;
-}
-.method:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
-.method.sel { border-color: var(--ink); background: rgba(32, 25, 15, .04); }
-.method.sel::after { content: "●"; position: absolute; top: 9px; right: 11px; color: var(--gold); font-size: 11px; }
-.method .mname { font-weight: 700; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
-.method .mnote { font-size: 10px; color: var(--ink-soft); }
-.method .mnote.free { color: var(--green); font-weight: 600; }
+.facil .h { font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
 
-.transfer { margin-top: 14px; }
-.data-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  border-bottom: 1px dashed var(--line);
-  padding: 9px 0;
+/* métodos */
+.facil .methods { display: flex; flex-direction: column; gap: 11px; margin-bottom: 8px; }
+.facil .method {
+  width: 100%; text-align: left; cursor: pointer; background: var(--paper); border: 2.5px solid var(--line-strong);
+  border-radius: 14px; padding: 15px 16px; font-family: inherit; display: flex; align-items: center; gap: 13px;
+  transition: border-color .12s, background .12s;
 }
-.data-row .k { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
-.data-row .v { font-family: 'Space Mono', monospace; font-size: 12.5px; color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.copy {
-  border: 1px solid var(--line-strong);
-  background: var(--paper);
-  border-radius: 4px;
-  cursor: pointer;
-  font-family: 'Space Mono', monospace;
-  font-size: 8px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  padding: 3px 6px;
-  color: var(--ink-soft);
-  transition: all .12s;
-}
-.copy:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.copy.ok { background: var(--green); color: #fff; border-color: var(--green); }
+.facil .method:hover { border-color: var(--ink-soft); }
+.facil .method:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
+.facil .method .mic { width: 44px; height: 44px; flex: none; border-radius: 11px; background: var(--paper-3); border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.facil .method .mt { flex: 1; }
+.facil .method .mt .name { font-size: 18px; font-weight: 800; color: var(--ink); display: block; }
+.facil .method .mt .note { font-size: 14px; color: var(--ink-soft); display: block; }
+.facil .method .mt .note.free { color: var(--green); font-weight: 700; }
+.facil .method .badge { flex: none; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; border-radius: 20px; padding: 4px 11px; }
+.facil .method .radio { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2.5px solid var(--line-strong); display: flex; align-items: center; justify-content: center; color: transparent; font-size: 15px; font-weight: 700; }
+.facil .method.sel { border-color: var(--ink); background: #fff; }
+.facil .method.sel .radio { background: var(--ink); border-color: var(--ink); color: var(--gold-bright); }
 
-.upload-wrap { margin-top: 18px; }
-.dropzone {
-  border: 2px dashed var(--line-strong);
-  border-radius: 9px;
-  padding: 24px 16px;
-  text-align: center;
-  cursor: pointer;
-  background: rgba(32, 25, 15, .02);
-  transition: border-color .15s, background .15s;
-}
-.dropzone:hover { border-color: var(--gold); background: rgba(181, 138, 43, .06); }
-.dropzone .ic { font-size: 26px; margin-bottom: 8px; color: var(--ink-soft); }
-.dropzone .dz-title { font-weight: 700; font-size: 13px; color: var(--ink); margin-bottom: 3px; }
-.dropzone .dz-sub { font-size: 10.5px; color: var(--ink-soft); font-family: 'Space Mono', monospace; }
-.hint { font-size: 10px; color: var(--ink-soft); text-align: center; margin-top: 9px; font-style: italic; }
+/* pasos */
+.facil .steps { margin-top: 22px; }
+.facil .step { display: flex; gap: 14px; padding-bottom: 20px; position: relative; }
+.facil .step:not(:last-child)::before { content: ""; position: absolute; left: 18px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+.facil .step .n { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-family: 'Anton', sans-serif; font-size: 18px; z-index: 1; }
+.facil .step .sc { flex: 1; padding-top: 5px; }
+.facil .step .st { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+.facil .step .sd { font-size: 15px; color: var(--ink-soft); }
 
-.uresult { margin-top: 14px; border-radius: 9px; padding: 14px; }
-.uresult.show { display: block; }
-.uresult.ok { background: rgba(63, 107, 58, .1); border: 1.5px solid var(--green); }
-.uresult.dup { background: rgba(154, 51, 32, .09); border: 1.5px solid var(--red); }
-.ur-head { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
-.ur-badge { font-family: 'Space Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; }
-.uresult.ok .ur-badge { background: var(--green); color: #fff; }
-.uresult.dup .ur-badge { background: var(--red); color: #fff; }
-.ur-title { font-weight: 700; font-size: 13px; }
-.uresult.ok .ur-title { color: var(--green); }
-.uresult.dup .ur-title { color: var(--red); }
-.ur-body { font-size: 11.5px; color: var(--ink); line-height: 1.5; }
-.ur-file { font-family: 'Space Mono', monospace; font-size: 10.5px; color: var(--ink-soft); margin-top: 8px; word-break: break-all; }
-.ur-file b { color: var(--ink); }
-.ur-hash { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--ink-soft); margin-top: 4px; word-break: break-all; }
-.ur-hash b { color: var(--gold); }
-.relink { display: inline-block; margin-top: 10px; font-size: 11px; color: var(--ink); text-decoration: underline; cursor: pointer; background: none; border: none; font-family: inherit; }
+/* fila de dato copiable */
+.facil .data { background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.facil .data .dl { font-size: 13px; color: var(--ink-soft); }
+.facil .data .dv { font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700; color: var(--ink); word-break: break-all; }
+.facil .copy { flex: none; background: var(--ink); color: var(--paper); border: none; border-radius: 9px; padding: 11px 15px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; min-height: 44px; }
+.facil .copy:hover { background: #2c2418; }
+.facil .copy.ok { background: var(--green); }
+.facil .copy:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
 
-.footer-note {
-  padding: 16px 20px 22px;
-  border-top: 1px dashed var(--line-strong);
-  text-align: center;
-  font-family: 'Space Mono', monospace;
-  font-size: 9.5px;
-  color: var(--ink-soft);
-  line-height: 1.6;
-}
+/* subir */
+.facil .upload { width: 100%; background: var(--gold); border: 2px solid var(--gold); border-radius: 14px; padding: 18px; font-size: 18px; font-weight: 800; color: var(--black); cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+.facil .upload:hover { background: var(--gold-bright); }
+.facil .upload:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.facil .upload .uic { font-size: 22px; }
+
+/* resultado */
+.facil .result { margin-top: 14px; border-radius: 13px; padding: 16px; display: flex; align-items: flex-start; gap: 12px; }
+.facil .result.ok { background: rgba(47, 107, 48, .1); border: 2px solid var(--green); }
+.facil .result.bad { background: rgba(154, 51, 32, .09); border: 2px solid var(--red); }
+.facil .result .ric { font-size: 24px; flex: none; line-height: 1.1; }
+.facil .result .rt { font-size: 17px; font-weight: 800; margin-bottom: 3px; }
+.facil .result.ok .rt { color: var(--green); }
+.facil .result.bad .rt { color: var(--red); }
+.facil .result .rd { font-size: 15px; color: var(--ink); }
+.facil .result .relink { margin-top: 8px; background: none; border: none; color: var(--ink); text-decoration: underline; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; padding: 0; }
+
+.facil .reassure { background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 8px; font-size: 15px; color: var(--ink); display: flex; gap: 11px; align-items: flex-start; }
+.facil .reassure .ri { font-size: 20px; flex: none; }
+
+.facil .pay-footer { padding: 16px 20px 24px; text-align: center; font-size: 14px; color: var(--ink-soft); border-top: 1px dashed var(--line-strong); margin-top: 10px; }

@@ -1,64 +1,86 @@
 import { useState } from 'react'
+import './facilBase.css'
 import './MisJugadasScreen.css'
-import { Masthead } from '../components/Masthead'
-import { StateChip } from '../components/StateChip'
-import { PickChip } from '../components/PickChip'
 import { HISTORIAL } from '../data/mock'
+import type { Pick } from '../data/types'
+
+function pickLabel(p: Pick): string {
+  if (p === 'L') return 'Gana el local'
+  if (p === 'V') return 'Gana la visita'
+  return 'Empate'
+}
 
 export function MisJugadasScreen() {
   const [open, setOpen] = useState<string | null>(null)
 
   return (
-    <div className="wrap">
-      <Masthead eyebrow="Liga Cañadense · Prode" title="Mis jugadas" variant="title" />
+    <div className="facil">
+      <div className="wrap">
+        <div className="masthead">
+          <div className="masthead-top">
+            <div className="escudo">LCF</div>
+            <div><div className="eyebrow">Liga Cañadense</div><div className="wordmark">Mis jugadas</div></div>
+          </div>
+        </div>
 
-      <div className="season">
-        <div className="cell"><div className="k">Temporada</div><div className="v">Apertura<small> '26</small></div></div>
-        <div className="cell"><div className="k">Puntos</div><div className="v gold">38</div></div>
-        <div className="cell"><div className="k">Posición</div><div className="v">12°<small>/124</small></div></div>
-        <div className="cell"><div className="k">Jugadas</div><div className="v">5</div></div>
-      </div>
-
-      <div className="stubs">
-        {HISTORIAL.map((j) => {
-          const played = typeof j.aciertos === 'number'
-          const isOpen = open === j.folio
-          return (
-            <div className={`stub${isOpen ? ' open' : ''}`} key={j.folio}>
-              <div className="stub-row" onClick={() => setOpen(isOpen ? null : j.folio)}>
-                <div className="stub-tab"><div className="ft">Fecha</div><div className="fn">{j.fecha}</div></div>
-                <div className="stub-main">
-                  <div className="stub-head">
-                    <span className="stub-folio">N° {j.folio}</span>
-                    <span className="stub-monto">${j.monto.toLocaleString('es-AR')}</span>
-                  </div>
-                  <div className="stub-mid">
-                    <StateChip state={j.state} />
-                    <span className="stub-aciertos">
-                      {played ? <><b>{j.aciertos}</b> de 9 aciertos</> : '9 pronósticos cargados'}
-                    </span>
-                    <span className="expand-ic">▾</span>
-                  </div>
-                </div>
-                {played && (
-                  <div className={`sello${(j.aciertos ?? 0) >= 6 ? ' hi' : ''}`}>
-                    <div className="n">{j.aciertos}/9</div>
-                    <div className="l">Aciertos</div>
-                  </div>
-                )}
-              </div>
-              <div className="detail">
-                <div className="detail-label">{played ? 'Tus pronósticos · acierto / fallo' : 'Tus pronósticos'}</div>
-                <div className="picks-grid">
-                  {j.picks.map(([sigla, pick, res], i) => (
-                    <PickChip key={i} sigla={sigla} pick={pick} resultado={res} />
-                  ))}
-                </div>
-                {j.note && <div className={`detail-note${j.state === 'exp' ? ' reject' : ''}`}>{j.note}</div>}
-              </div>
+        <div className="season">
+          <div className="row">
+            <div className="pos">12°</div>
+            <div>
+              <div className="txt">Vas <b>12° entre 124 jugadores</b></div>
+              <div className="sub">38 puntos en lo que va del Apertura 2026 · 5 jugadas</div>
             </div>
-          )
-        })}
+          </div>
+        </div>
+
+        <div className="list">
+          {HISTORIAL.map((j) => {
+            const played = typeof j.aciertos === 'number'
+            const isOpen = open === j.folio
+
+            let status: React.ReactNode
+            let extra: React.ReactNode
+            if (j.state === 'pagada') {
+              status = <span className="status s-ok"><span className="si">✅</span> Pagada</span>
+              extra = <>Acertaste <b>{j.aciertos} de 9</b> partidos</>
+            } else if (j.state === 'exp') {
+              status = <span className="status s-exp"><span className="si">⌛</span> No entró</span>
+              extra = 'No se pagó a tiempo'
+            } else {
+              status = <span className="status s-wait"><span className="si">⏳</span> En revisión</span>
+              extra = 'Esperando que confirmemos tu pago'
+            }
+
+            return (
+              <div className={`card${isOpen ? ' open' : ''}`} key={j.folio}>
+                <button
+                  className="card-row"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpen(isOpen ? null : j.folio)}
+                >
+                  <div className="fecha"><div className="ft">Fecha</div><div className="fn">{j.fecha}</div></div>
+                  <div className="cmid">{status}<div className="extra">{extra}</div></div>
+                  <div className="chev">▾</div>
+                </button>
+                <div className="detail">
+                  <div className="dl">{played ? 'Tus pronósticos (✔ acertaste · ✘ erraste)' : 'Tus pronósticos'}</div>
+                  {j.picks.map(([sigla, pick, res], idx) => {
+                    const cls = res === null ? '' : pick === res ? 'hit' : 'miss'
+                    const mark = res === null ? '' : pick === res ? '✔' : '✘'
+                    return (
+                      <div className={`pick ${cls}`} key={idx}>
+                        <span className="pg">{sigla}</span>
+                        <span className="pr">{pickLabel(pick)}</span>
+                        <span className="pm">{mark}</span>
+                      </div>
+                    )
+                  })}
+                  {j.note && <div className={`note${j.state === 'exp' ? ' warn' : ''}`}>{j.note}</div>}
+                </div>
+              </div>
+            )
+          })}
+        </div>
       </div>
     </div>
   )
