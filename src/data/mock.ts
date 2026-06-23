@@ -3,7 +3,7 @@ import type { Zona, JugadaHistorial, JugadaAdmin } from './types'
 /** Deadline de la Fecha 13 para el countdown: ~2d 14h 32m 8s desde el arranque. */
 export const DEADLINE_OFFSET_MS = (2 * 24 * 3600 + 14 * 3600 + 32 * 60 + 8) * 1000
 
-export const VALOR_JUGADA = 2000
+export const VALOR_JUGADA = 10000
 export const FOLIO_ACTUAL = '0013-0427'
 
 export const ZONAS: Zona[] = [
@@ -40,7 +40,7 @@ export const TOTAL_PARTIDOS = 9
 
 export const HISTORIAL: JugadaHistorial[] = [
   {
-    fecha: 13, folio: '0013-0427', monto: 2000, state: 'verif',
+    fecha: 13, folio: '0013-0427', monto: 10000, state: 'verif',
     note: 'En verificación · subiste el comprobante hace 3 min.',
     picks: [
       ['CAR', 'L', null], ['CAM', 'E', null], ['POR', 'L', null],
@@ -49,7 +49,7 @@ export const HISTORIAL: JugadaHistorial[] = [
     ],
   },
   {
-    fecha: 12, folio: '0012-0381', monto: 2000, state: 'pagada', aciertos: 7,
+    fecha: 12, folio: '0012-0381', monto: 10000, state: 'pagada', aciertos: 7,
     picks: [
       ['CAR', 'L', 'L'], ['COS', 'V', 'V'], ['CAM', 'E', 'E'],
       ['SCC', 'L', 'L'], ['DEF', 'L', 'E'], ['EVE', 'V', 'V'],
@@ -57,7 +57,7 @@ export const HISTORIAL: JugadaHistorial[] = [
     ],
   },
   {
-    fecha: 11, folio: '0011-0356', monto: 2000, state: 'pagada', aciertos: 5,
+    fecha: 11, folio: '0011-0356', monto: 10000, state: 'pagada', aciertos: 5,
     picks: [
       ['POR', 'L', 'E'], ['COR', 'V', 'V'], ['CAM', 'L', 'L'],
       ['BAR', 'V', 'V'], ['AME', 'E', 'L'], ['NOB', 'L', 'L'],
@@ -65,7 +65,7 @@ export const HISTORIAL: JugadaHistorial[] = [
     ],
   },
   {
-    fecha: 10, folio: '0010-0312', monto: 2000, state: 'exp',
+    fecha: 10, folio: '0010-0312', monto: 10000, state: 'exp',
     note: 'Expirada · no llegó el pago antes del cierre.',
     picks: [
       ['CAR', 'L', null], ['COS', 'E', null], ['POR', 'V', null],
@@ -74,7 +74,7 @@ export const HISTORIAL: JugadaHistorial[] = [
     ],
   },
   {
-    fecha: 9, folio: '0009-0288', monto: 2000, state: 'pagada', aciertos: 6,
+    fecha: 9, folio: '0009-0288', monto: 10000, state: 'pagada', aciertos: 6,
     picks: [
       ['COR', 'L', 'L'], ['CAM', 'V', 'V'], ['POR', 'E', 'E'],
       ['BAR', 'L', 'V'], ['DEF', 'L', 'L'], ['NOB', 'E', 'E'],
@@ -84,11 +84,11 @@ export const HISTORIAL: JugadaHistorial[] = [
 ]
 
 export const COLA_ADMIN: JugadaAdmin[] = [
-  { id: '0013-0427', who: 'Juan Pérez', meta: '@juanp · transferencia', amount: 2000, state: 'verif', t: 'hace 3 min', grace: false, bank: 'Banco Macro', op: '#48820315', hash: 'a3f1b07e44d29c2b' },
-  { id: '0013-0419', who: 'Lucía Gómez', meta: '@lugomez · transferencia', amount: 2000, state: 'verif', t: 'hace 11 min', grace: false, bank: 'Banco Galicia', op: '#77120944', hash: '9d22ac0188fe4471' },
-  { id: '0013-0402', who: 'Marcelo Ruiz', meta: '@mruiz · transferencia', amount: 2000, state: 'verif', t: 'hace 26 min', grace: true, bank: 'Banco Nación', op: '#10298833', hash: '5e88f3b9c0a17d60' },
-  { id: '0013-0431', who: 'Sofía Díaz', meta: '@sofidiaz · —', amount: 2000, state: 'pend', t: 'hace 1 min', grace: false },
-  { id: '0013-0430', who: 'Pablo Sosa', meta: '@psosa · —', amount: 2000, state: 'pend', t: 'hace 8 min', grace: false },
-  { id: '0013-0388', who: 'Andrea Luna', meta: '@aluna · MercadoPago', amount: 2000, state: 'pagada', t: 'hace 1 h', grace: false },
-  { id: '0013-0377', who: 'Diego Funes', meta: '@dfunes · transferencia', amount: 2000, state: 'pagada', t: 'hace 2 h', grace: false },
+  { id: '0013-0427', who: 'Juan Pérez', meta: '@juanp · transferencia', amount: 10000, state: 'verif', t: 'hace 3 min', grace: false, bank: 'Banco Macro', op: '#48820315', hash: 'a3f1b07e44d29c2b' },
+  { id: '0013-0419', who: 'Lucía Gómez', meta: '@lugomez · transferencia', amount: 10000, state: 'verif', t: 'hace 11 min', grace: false, bank: 'Banco Galicia', op: '#77120944', hash: '9d22ac0188fe4471' },
+  { id: '0013-0402', who: 'Marcelo Ruiz', meta: '@mruiz · transferencia', amount: 10000, state: 'verif', t: 'hace 26 min', grace: true, bank: 'Banco Nación', op: '#10298833', hash: '5e88f3b9c0a17d60' },
+  { id: '0013-0431', who: 'Sofía Díaz', meta: '@sofidiaz · —', amount: 10000, state: 'pend', t: 'hace 1 min', grace: false },
+  { id: '0013-0430', who: 'Pablo Sosa', meta: '@psosa · —', amount: 10000, state: 'pend', t: 'hace 8 min', grace: false },
+  { id: '0013-0388', who: 'Andrea Luna', meta: '@aluna · MercadoPago', amount: 10000, state: 'pagada', t: 'hace 1 h', grace: false },
+  { id: '0013-0377', who: 'Diego Funes', meta: '@dfunes · transferencia', amount: 10000, state: 'pagada', t: 'hace 2 h', grace: false },
 ]

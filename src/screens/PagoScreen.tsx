@@ -96,7 +96,7 @@ export function PagoScreen({
             <div className="data-row"><span className="k">Alias</span><span className="v">PRODE.LCF.CAÑADA <button className="copy" onClick={(e) => copy('PRODE.LCF.CAÑADA', e.currentTarget)}>Copiar</button></span></div>
             <div className="data-row"><span className="k">CVU</span><span className="v">0000003100098765432101 <button className="copy" onClick={(e) => copy('0000003100098765432101', e.currentTarget)}>Copiar</button></span></div>
             <div className="data-row"><span className="k">Titular</span><span className="v">Liga Cañadense F.</span></div>
-            <div className="data-row"><span className="k">Importe</span><span className="v">${VALOR_JUGADA.toLocaleString('es-AR')} <button className="copy" onClick={(e) => copy('2000', e.currentTarget)}>Copiar</button></span></div>
+            <div className="data-row"><span className="k">Importe</span><span className="v">${VALOR_JUGADA.toLocaleString('es-AR')} <button className="copy" onClick={(e) => copy('10000', e.currentTarget)}>Copiar</button></span></div>
 
             <div className="upload-wrap">
               <div className="sec-label" style={{ marginTop: 6 }}>Adjuntá el comprobante</div>
