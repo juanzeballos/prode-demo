@@ -1,0 +1,18 @@
+.boleta {
+  width: 100%;
+  max-width: 440px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  position: relative;
+  background-image: repeating-linear-gradient(0deg, rgba(32, 25, 15, .018) 0 1px, transparent 1px 3px);
+}
+.boleta::before, .boleta::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--gold);
+  opacity: .5;
+}
+.boleta::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.boleta::after { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }

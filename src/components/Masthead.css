@@ -1,0 +1,102 @@
+.masthead {
+  background: var(--black);
+  color: var(--paper);
+  padding: 20px 20px 18px;
+  position: relative;
+}
+.masthead-top { display: flex; align-items: center; gap: 13px; }
+
+.escudo {
+  flex: none;
+  background: var(--black);
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Anton', sans-serif;
+  color: var(--gold-bright);
+  letter-spacing: -1px;
+}
+.escudo-md {
+  width: 46px; height: 54px;
+  border-radius: 6px 6px 22px 22px / 6px 6px 30px 30px;
+  font-size: 21px;
+  box-shadow: inset 0 0 0 3px var(--black), inset 0 0 0 4px rgba(217, 178, 62, .35);
+}
+.escudo-sm {
+  width: 38px; height: 46px;
+  border-radius: 5px 5px 20px 20px / 5px 5px 28px 28px;
+  font-size: 16px;
+}
+
+.eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 2px;
+}
+.wordmark {
+  font-family: 'Anton', sans-serif;
+  font-size: 38px;
+  line-height: .86;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+.wordmark small {
+  display: block;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: #b8a87f;
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+.title {
+  font-family: 'Anton', sans-serif;
+  font-size: 23px;
+  line-height: .9;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.stub {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: 'Space Mono', monospace;
+  padding-top: 13px;
+  border-top: 1px dashed rgba(217, 178, 62, .45);
+}
+.stub .k { font-size: 8.5px; letter-spacing: .22em; color: #9b8b63; text-transform: uppercase; }
+.stub .folio { font-size: 13px; color: var(--paper); letter-spacing: .05em; margin-top: 3px; }
+.stub .v { font-size: 12px; color: var(--paper); margin-top: 3px; }
+.stub .right { text-align: right; }
+
+.countdown { text-align: right; }
+.countdown .timer {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: .04em;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.perf { height: 18px; background: var(--black); position: relative; }
+.perf::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 9px;
+  background: radial-gradient(circle at 9px 9px, var(--paper) 4px, transparent 4.5px) repeat-x;
+  background-size: 18px 9px;
+}
+
+@media (max-width: 360px) {
+  .wordmark { font-size: 33px; }
+}

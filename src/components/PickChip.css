@@ -1,0 +1,18 @@
+.pchip {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 3px 6px;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.pchip .pk { background: var(--ink); color: var(--paper); border-radius: 2px; padding: 0 4px; }
+.pchip.hit { border-color: var(--green); background: rgba(63, 107, 58, .08); }
+.pchip.hit .pk { background: var(--green); }
+.pchip.miss { border-color: rgba(154, 51, 32, .4); opacity: .7; }
+.pchip.miss .pk { background: var(--red); }
+.pchip.pending .pk { background: var(--ink-soft); }
