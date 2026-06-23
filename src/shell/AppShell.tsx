@@ -17,11 +17,29 @@ export function AppShell() {
     <>
       <div className="modebar">
         <div className="modebar-inner">
+          <div className="modebar-left">
+            {mode === 'user' && (
+              <>
+                <button
+                  className={`mode-toggle${view === 'tarjeta' || view === 'pago' ? ' on' : ''}`}
+                  onClick={() => setView('tarjeta')}
+                >
+                  Jugar
+                </button>
+                <button
+                  className={`mode-toggle${view === 'misJugadas' ? ' on' : ''}`}
+                  onClick={() => setView('misJugadas')}
+                >
+                  Mis jugadas
+                </button>
+              </>
+            )}
+          </div>
           <button
-            className={`mode-toggle${mode === 'admin' ? ' on' : ''}`}
+            className={`admin-toggle${mode === 'admin' ? ' on' : ''}`}
             onClick={() => setMode(mode === 'admin' ? 'user' : 'admin')}
           >
-            {mode === 'admin' ? '← Modo usuario' : 'Modo admin'}
+            {mode === 'admin' ? '← Modo usuario' : '⚙ Modo admin'}
           </button>
         </div>
       </div>
@@ -44,14 +62,6 @@ export function AppShell() {
         </div>
       </div>
 
-      {mode === 'user' && view !== 'pago' && (
-        <div className="tabbar">
-          <div className="tabbar-inner">
-            <button className={view === 'tarjeta' ? 'active' : ''} onClick={() => setView('tarjeta')}>Jugar</button>
-            <button className={view === 'misJugadas' ? 'active' : ''} onClick={() => setView('misJugadas')}>Mis jugadas</button>
-          </div>
-        </div>
-      )}
     </>
   )
 }

@@ -1,37 +1,37 @@
-.shell { display: flex; justify-content: center; padding: 56px 14px 96px; }
+.shell { display: flex; justify-content: center; padding: 56px 14px 120px; }
 .shell.admin { padding-bottom: 24px; }
 .shell-inner { width: 100%; max-width: 440px; }
 .shell.admin .shell-inner { max-width: 560px; }
 
-/* barra superior con toggle de modo */
+/* barra superior: tabs de usuario a la izquierda, toggle de modo a la derecha */
 .modebar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 30;
   display: flex; justify-content: center; padding: 8px 14px;
 }
 .modebar-inner {
-  width: 100%; max-width: 560px; display: flex; justify-content: flex-end; gap: 8px;
+  width: 100%; max-width: 560px; display: flex; justify-content: space-between; gap: 8px;
 }
+.modebar-left { display: flex; gap: 8px; }
 .mode-toggle {
   font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: .08em;
   text-transform: uppercase; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  white-space: nowrap;
   border: 1.5px solid rgba(217, 178, 62, .5); background: rgba(27, 22, 16, .7); color: var(--gold-bright);
 }
 .mode-toggle.on { background: var(--gold); color: var(--black); border-color: var(--gold); }
 .mode-toggle:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
 
-/* tab bar inferior (solo modo usuario) */
-.tabbar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  display: flex; justify-content: center; padding: 0 14px 14px; pointer-events: none;
+/* "Modo admin": acción secundaria / cambio de modo — tono apagado, sin dorado */
+.admin-toggle {
+  font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: .08em;
+  text-transform: uppercase; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+  border: 1.5px solid rgba(242, 235, 220, .22);
+  background: rgba(27, 22, 16, .45);
+  color: rgba(242, 235, 220, .6);
+  transition: color .12s, border-color .12s, background .12s;
 }
-.tabbar-inner {
-  width: 100%; max-width: 440px; pointer-events: auto;
-  background: var(--black); border-radius: 12px; display: flex; overflow: hidden;
-  box-shadow: 0 -2px 30px -8px rgba(0, 0, 0, .6);
-}
-.tabbar button {
-  flex: 1; background: transparent; border: 0; color: #b8a87f; cursor: pointer;
-  font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 12px; padding: 13px 0;
-}
-.tabbar button.active { color: var(--gold-bright); }
-.tabbar button:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: -3px; }
+.admin-toggle:hover { color: rgba(242, 235, 220, .9); border-color: rgba(242, 235, 220, .4); }
+.admin-toggle:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+/* en modo admin (activo): un poco más marcado para indicar "estás acá", pero igual sin dorado */
+.admin-toggle.on { color: var(--paper); border-color: rgba(242, 235, 220, .55); background: rgba(27, 22, 16, .8); }
